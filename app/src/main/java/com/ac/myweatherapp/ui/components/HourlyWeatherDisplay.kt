@@ -36,7 +36,7 @@ fun HourlyWeatherDisplay(
             color = Color.LightGray
         )
         AsyncImage(
-            model = weatherData.weatherType.iconUrl,
+            model = weatherData.weatherType.getIconUrl(weatherData.isDay),
             contentDescription = null,
             modifier = Modifier.size(40.dp)
         )

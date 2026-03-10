@@ -40,5 +40,7 @@ data class WeatherCurrentDto(
     @SerialName("wind_speed_10m")
     val windSpeed: Double,
     @SerialName("relative_humidity_2m")
-    val humidity: Double
+    val humidity: Double,
+    @SerialName("is_day")
+    val isDay: Int
 )

@@ -1,116 +1,129 @@
 package com.ac.myweatherapp.domain.model
 
+/**
+ * Clasificación de los tipos de clima basada en los códigos WMO (World Meteorological Organization).
+ * Cada tipo define una descripción amigable y un código base para los iconos de OpenWeatherMap.
+ */
 sealed class WeatherType(
     val weatherDesc: String,
-    val iconUrl: String
+    val iconCode: String
 ) {
+    /**
+     * Genera la URL para el icono oficial de OpenWeatherMap.
+     * @param isDay Determina si se solicita la versión de día o noche del icono.
+     */
+    fun getIconUrl(isDay: Boolean): String {
+        val suffix = if (isDay) "d" else "n"
+        return "https://openweathermap.org/img/wn/$iconCode$suffix@2x.png"
+    }
+
     object ClearSky : WeatherType(
         weatherDesc = "Clear sky",
-        iconUrl = "https://openweathermap.org/img/wn/01d@2x.png"
+        iconCode = "01"
     )
     object MainlyClear : WeatherType(
         weatherDesc = "Mainly clear",
-        iconUrl = "https://openweathermap.org/img/wn/02d@2x.png"
+        iconCode = "02"
     )
     object PartlyCloudy : WeatherType(
         weatherDesc = "Partly cloudy",
-        iconUrl = "https://openweathermap.org/img/wn/03d@2x.png"
+        iconCode = "03"
     )
     object Overcast : WeatherType(
         weatherDesc = "Overcast",
-        iconUrl = "https://openweathermap.org/img/wn/04d@2x.png"
+        iconCode = "04"
     )
     object Foggy : WeatherType(
         weatherDesc = "Foggy",
-        iconUrl = "https://openweathermap.org/img/wn/50d@2x.png"
+        iconCode = "50"
     )
     object DepositingRimeFog : WeatherType(
         weatherDesc = "Depositing rime fog",
-        iconUrl = "https://openweathermap.org/img/wn/50d@2x.png"
+        iconCode = "50"
     )
     object LightDrizzle : WeatherType(
         weatherDesc = "Light drizzle",
-        iconUrl = "https://openweathermap.org/img/wn/09d@2x.png"
+        iconCode = "09"
     )
     object ModerateDrizzle : WeatherType(
         weatherDesc = "Moderate drizzle",
-        iconUrl = "https://openweathermap.org/img/wn/09d@2x.png"
+        iconCode = "09"
     )
     object DenseDrizzle : WeatherType(
         weatherDesc = "Dense drizzle",
-        iconUrl = "https://openweathermap.org/img/wn/09d@2x.png"
+        iconCode = "09"
     )
     object LightFreezingDrizzle : WeatherType(
         weatherDesc = "Slight freezing drizzle",
-        iconUrl = "https://openweathermap.org/img/wn/09d@2x.png"
+        iconCode = "09"
     )
     object DenseFreezingDrizzle : WeatherType(
         weatherDesc = "Dense freezing drizzle",
-        iconUrl = "https://openweathermap.org/img/wn/09d@2x.png"
+        iconCode = "09"
     )
     object SlightRain : WeatherType(
         weatherDesc = "Slight rain",
-        iconUrl = "https://openweathermap.org/img/wn/10d@2x.png"
+        iconCode = "10"
     )
     object ModerateRain : WeatherType(
         weatherDesc = "Moderate rain",
-        iconUrl = "https://openweathermap.org/img/wn/10d@2x.png"
+        iconCode = "10"
     )
     object HeavyRain : WeatherType(
         weatherDesc = "Heavy rain",
-        iconUrl = "https://openweathermap.org/img/wn/10d@2x.png"
+        iconCode = "10"
     )
     object HeavyFreezingRain : WeatherType(
         weatherDesc = "Heavy freezing rain",
-        iconUrl = "https://openweathermap.org/img/wn/13d@2x.png"
+        iconCode = "13"
     )
     object SlightSnowFall : WeatherType(
         weatherDesc = "Slight snow fall",
-        iconUrl = "https://openweathermap.org/img/wn/13d@2x.png"
+        iconCode = "13"
     )
     object ModerateSnowFall : WeatherType(
         weatherDesc = "Moderate snow fall",
-        iconUrl = "https://openweathermap.org/img/wn/13d@2x.png"
+        iconCode = "13"
     )
     object HeavySnowFall : WeatherType(
         weatherDesc = "Heavy snow fall",
-        iconUrl = "https://openweathermap.org/img/wn/13d@2x.png"
+        iconCode = "13"
     )
     object SnowGrains : WeatherType(
         weatherDesc = "Snow grains",
-        iconUrl = "https://openweathermap.org/img/wn/13d@2x.png"
+        iconCode = "13"
     )
     object SlightRainShowers : WeatherType(
         weatherDesc = "Slight rain showers",
-        iconUrl = "https://openweathermap.org/img/wn/09d@2x.png"
+        iconCode = "09"
     )
     object ModerateRainShowers : WeatherType(
         weatherDesc = "Moderate rain showers",
-        iconUrl = "https://openweathermap.org/img/wn/09d@2x.png"
+        iconCode = "09"
     )
     object ViolentRainShowers : WeatherType(
         weatherDesc = "Violent rain showers",
-        iconUrl = "https://openweathermap.org/img/wn/09d@2x.png"
+        iconCode = "09"
     )
     object SlightSnowShowers : WeatherType(
         weatherDesc = "Slight snow showers",
-        iconUrl = "https://openweathermap.org/img/wn/13d@2x.png"
+        iconCode = "13"
     )
     object HeavySnowShowers : WeatherType(
         weatherDesc = "Heavy snow showers",
-        iconUrl = "https://openweathermap.org/img/wn/13d@2x.png"
+        iconCode = "13"
     )
     object ModerateThunderstorm : WeatherType(
         weatherDesc = "Moderate thunderstorm",
-        iconUrl = "https://openweathermap.org/img/wn/11d@2x.png"
+        iconCode = "11"
     )
     object SlightHailThunderstorm : WeatherType(
         weatherDesc = "Thunderstorm with slight hail",
-        iconUrl = "https://openweathermap.org/img/wn/11d@2x.png"
+        iconCode = "11"
     )
     object HeavyHailThunderstorm : WeatherType(
         weatherDesc = "Thunderstorm with heavy hail",
-        iconUrl = "https://openweathermap.org/img/wn/11d@2x.png"
+        iconCode = "11"
     )
 
     companion object {

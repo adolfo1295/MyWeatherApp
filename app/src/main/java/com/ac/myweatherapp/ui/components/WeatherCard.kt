@@ -54,7 +54,7 @@ fun WeatherCard(
                 )
                 Spacer(modifier = Modifier.height(16.dp))
                 AsyncImage(
-                    model = data.weatherType.iconUrl,
+                    model = data.weatherType.getIconUrl(data.isDay),
                     contentDescription = data.weatherType.weatherDesc,
                     modifier = Modifier.size(200.dp)
                 )

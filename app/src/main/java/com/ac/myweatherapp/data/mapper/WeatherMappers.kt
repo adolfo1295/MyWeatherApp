@@ -9,11 +9,21 @@ import com.ac.myweatherapp.domain.model.WeatherType
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 
+/**
+ * CAPA DE DATOS: Mappers.
+ * Funciones de extensión para transformar DTOs (Data Transfer Objects) en Modelos de Dominio.
+ * Esto asegura que la lógica de negocio no dependa de la estructura de la API externa.
+ */
+
 private data class IndexedWeatherData(
     val index: Int,
     val data: WeatherData
 )
 
+/**
+ * Transforma los datos horarios brutos en un mapa indexado por días.
+ * Cada día (0-6) contiene una lista de WeatherData para cada hora.
+ */
 fun WeatherDataDto.toWeatherDataMap(): Map<Int, List<WeatherData>> {
     return time.mapIndexed { index, time ->
         val temperature = temperatures[index]
@@ -46,7 +56,8 @@ fun WeatherCurrentDto.toWeatherData(): WeatherData {
         pressureHpa = pressure,
         windSpeed = windSpeed,
         humidity = humidity,
-        weatherType = WeatherType.fromWMO(weatherCode)
+        weatherType = WeatherType.fromWMO(weatherCode),
+        isDay = isDay == 1
     )
 }
 
